@@ -2,131 +2,299 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #0a0a0a;
-  --surface: #111827;
-  --surface-2: #1f2937;
-  --purple: #8b5cf6;
-  --cyan: #22d3ee;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: #0a0a0a;
-  color: #f9fafb;
-  font-family: var(--font-space-grotesk), Inter, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-/* ── Scrollbar ────────────────────────────── */
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(#8b5cf6, #22d3ee);
-  border-radius: 3px;
-}
-
-/* ── Utilities ────────────────────────────── */
-@layer utilities {
-  .glass {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+@layer base {
+  html {
+    color-scheme: dark;
+    --page: #0a0a0a;
+    --glass: rgb(255 255 255 / 0.045);
+    --well: rgb(255 255 255 / 0.07);
+    --solid: #141417;
+    --line: rgb(255 255 255 / 0.1);
+    --edge: rgb(139 92 246 / 0.5);
+    --ink: #f9fafb;
+    --quiet: #c3c8d2;
+    --accent: #c4a2ff;
+    --result: #a5d97c;
+    --cyan: #22d3ee;
+    --question: #2e2450;
+    --dot: #5d5580;
+    --rated: #9476d9;
+    --grid: rgb(255 255 255 / 0.022);
+    --bar: rgb(10 10 10 / 0.8);
+    --behind: rgb(0 0 0 / 0.78);
+    --tone-blue: #60a5fa;
+    --tone-green: #34d399;
+    --tone-violet: #c4a2ff;
+    --tone-amber: #fbbf24;
+    --tone-cyan: #22d3ee;
+    --tone-slate: #cbd5e1;
+    --menu: 3.75rem;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--menu) + 1px);
   }
 
-  .glass-navbar {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-width: 0;
+  html[data-theme='light'] {
+    color-scheme: light;
+    --page: #faf9ff;
+    --glass: rgb(255 255 255 / 0.8);
+    --well: rgb(109 40 217 / 0.07);
+    --solid: #ffffff;
+    --line: rgb(76 29 149 / 0.16);
+    --edge: rgb(109 40 217 / 0.35);
+    --ink: #17142b;
+    --quiet: #3d3a55;
+    --accent: #7631d6;
+    --result: #22702b;
+    --cyan: #0e7490;
+    --question: #e9e1fd;
+    --dot: #a99bcd;
+    --rated: #7631d6;
+    --grid: rgb(76 29 149 / 0.04);
+    --bar: rgb(250 249 255 / 0.85);
+    --behind: rgb(23 20 43 / 0.6);
+    --tone-blue: #1d4ed8;
+    --tone-green: #047857;
+    --tone-violet: #7631d6;
+    --tone-amber: #92400e;
+    --tone-cyan: #0e7490;
+    --tone-slate: #475569;
   }
 
-  .glass-hover {
-    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-  }
-  .glass-hover:hover {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(139, 92, 246, 0.3);
-    transform: translateY(-2px);
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 40%, #22d3ee 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-border {
-    position: relative;
-  }
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    background: linear-gradient(135deg, #8b5cf6, #22d3ee);
-    border-radius: inherit;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .section-padding {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-  }
-
-  .container-custom {
-    max-width: 1280px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  /* Grid background pattern */
-  .grid-bg {
-    background-image: linear-gradient(
-        rgba(255, 255, 255, 0.02) 1px,
-        transparent 1px
-      ),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  body {
+    @apply bg-page font-sans text-[1.0625rem] leading-[1.6] text-ink antialiased;
+    /* A faint grid behind the whole page. */
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 50px 50px;
   }
 
-  /* Shimmer effect for loading states */
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.05) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 2.5s linear infinite;
+  /* The bar is always in sight, so moving to it with the keyboard must not scroll the page. */
+  header :is(a, button) {
+    scroll-margin-top: calc(-1 * var(--menu) - 1px);
   }
 
-  /* Glow orb blur */
-  .orb {
+  /* Nothing may make the page wider than the screen. */
+  main > section {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* A fading line keeps the sections apart. */
+  main > section + section::before {
+    content: '';
     position: absolute;
-    border-radius: 9999px;
-    filter: blur(80px);
-    pointer-events: none;
+    inset: 0 0 auto;
+    margin-inline: auto;
+    height: 1px;
+    max-width: 64rem;
+    background: linear-gradient(90deg, transparent, var(--edge), transparent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #7c3aed;
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-[80rem] px-5 sm:px-6;
+  }
+
+  .section {
+    @apply py-14 sm:py-20 lg:py-24;
+  }
+
+  .title {
+    @apply text-center font-mono text-[clamp(2rem,1.7rem+1.4vw,2.875rem)] font-bold leading-[1.15] tracking-[-0.045em] [word-spacing:-0.14em];
+  }
+
+  .story-title {
+    @apply font-mono text-[clamp(1.375rem,1.25rem+0.6vw,1.75rem)] font-bold leading-[1.2] tracking-[-0.045em] [word-spacing:-0.14em];
+  }
+
+  .subtitle {
+    @apply text-[1.3125rem] font-semibold leading-[1.25] tracking-[-0.01em];
+  }
+
+  .gradient-fill {
+    background-color: #6d28d9;
+    background-image: linear-gradient(100deg, #7c3aed, #0b7a99);
+    color: #fff;
+  }
+
+  .sheet {
+    @apply rounded-2xl border border-line bg-glass;
+  }
+
+  .sheet-link {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-accent;
+  }
+
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold transition duration-200;
+  }
+
+  .button-main {
+    @apply button gradient-fill hover:brightness-110;
+    box-shadow: 0 0 24px rgb(139 92 246 / 0.35);
+  }
+
+  .button-plain {
+    @apply button border border-line bg-glass text-ink hover:border-accent;
+  }
+
+  .round-link {
+    @apply grid size-11 place-items-center rounded-full border border-line bg-glass text-quiet transition duration-200 hover:border-accent hover:text-ink;
+  }
+
+  .small-print {
+    @apply text-base leading-[1.5];
+  }
+
+  /* A small label or an icon tile, in one of the six colours. */
+  .tone {
+    color: var(--tone);
+    border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 11%, transparent);
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-base font-medium leading-snug;
+  }
+
+  .tile {
+    @apply grid size-12 shrink-0 place-items-center rounded-xl;
+  }
+
+  /* Rises into place once, the first time it is reached. Reveal.tsx sets it, so without scripts nothing is hidden. */
+  [data-reveal] {
+    transition:
+      opacity 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      translate 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  [data-reveal='waiting'] {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+
+  @media print {
+    [data-reveal='waiting'] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+/* The three questions: scattered before ChatIUB, in line with their answers now. */
+@layer components {
+  .question {
+    --slip: 19.5rem;
+    transition:
+      transform 900ms cubic-bezier(0.22, 0.9, 0.28, 1),
+      background-color 500ms;
+    transition-delay: calc(var(--n) * 70ms);
+  }
+
+  .answer {
+    transition:
+      opacity 400ms,
+      transform 600ms cubic-bezier(0.22, 0.9, 0.28, 1);
+    transition-delay: calc(350ms + var(--n) * 90ms);
+  }
+
+  [data-when='before'] .question {
+    transform: translate(calc(var(--side) * (100cqw - var(--slip))), var(--y)) rotate(var(--turn));
+    background-color: var(--well);
+  }
+
+  [data-when='before'] .answer {
+    opacity: 0;
+    transform: translateX(-1rem);
+    transition-delay: 0ms;
+  }
+
+  @media (min-width: 1024px) {
+    .question {
+      --slip: 22rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    [data-when='before'] .question {
+      transform: translate(var(--sx), var(--sy)) rotate(var(--turn));
+    }
+  }
+}
+
+/* A picture opened large. */
+@layer components {
+  .large-picture {
+    @apply fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none cursor-zoom-out place-items-center bg-transparent p-0;
+  }
+
+  .large-picture[open] {
+    display: grid;
+  }
+
+  .large-picture::backdrop {
+    background-color: var(--behind);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .large-picture img {
+    cursor: default;
+    width: min(100vw - 1.5rem, (100dvh - 2rem) * var(--shape), var(--wide));
+  }
+
+  /* On a wide screen the close button sits beside the picture, on a tall one above it. */
+  @media (orientation: landscape) {
+    .large-picture img {
+      width: min(100vw - 8.5rem, (100dvh - 2rem) * var(--shape), var(--wide));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .large-picture img {
+      animation: grow 220ms cubic-bezier(0.22, 0.9, 0.28, 1);
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
   }
 }

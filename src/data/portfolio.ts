@@ -1,245 +1,388 @@
-import type { Skill, Experience, Project, Education, Publication, Award } from '@/types';
-
-export const personalInfo = {
+export const person = {
   name: 'Rayhan Pervej',
-  role: 'Full Stack & GenAI Engineer',
-  roles: ['Full Stack Engineer', 'GenAI & Agentic AI Engineer', 'Backend Engineer', 'LLM Engineer'],
-  tagline: 'Building Full-Stack Products & Agentic AI Systems',
-  bio: 'Junior Solution Developer at Shadhin Lab LLC. A full stack engineer with a strong backend foundation in Python, Django and Flask, and frontends built in React and Next.js with AI-assisted workflows. I design agentic AI systems and RAG chatbots, and have worked on LLM-based classification and supervised learning. I also bring production Flutter experience from earlier projects.',
+  role: 'Software engineer',
   email: 'rayhanpervej12@gmail.com',
   linkedin: 'https://linkedin.com/in/rayhanpervej',
   github: 'https://github.com/Rayhan-Pervej',
-  location: 'Bashundhara R/A, Dhaka, Bangladesh',
-  phone: '+880 16 1106 0324',
-  photo: '/images/profile/profile.png',
-  aboutPhoto: '/images/about/about.png',
-  available: true,
+  photo: '/images/profile/rayhan-formal.webp',
 };
 
-export const stats = [
-  { label: 'Publications', value: '1' },
-  { label: 'Awards', value: '3' },
-  { label: 'Projects', value: '10+' },
-  { label: 'Experience', value: '1yr' },
-];
+export type FieldId = 'education' | 'creators' | 'productivity' | 'hr' | 'gyms' | 'freelancers';
 
-export const skills: Skill[] = [
-  // Backend
-  { name: 'Python', category: 'backend' },
-  { name: 'Django', category: 'backend' },
-  { name: 'Django REST Framework', category: 'backend' },
-  { name: 'Flask', category: 'backend' },
-  { name: 'REST APIs', category: 'backend' },
-  { name: 'JWT Auth', category: 'backend' },
-  { name: 'Flask-SocketIO', category: 'backend' },
-  { name: 'SQLAlchemy', category: 'backend' },
-  { name: 'Celery', category: 'backend' },
-  { name: 'Boto3', category: 'backend' },
-  { name: 'Gunicorn', category: 'backend' },
-  { name: 'PyMuPDF', category: 'backend' },
-  // Frontend
-  { name: 'React', category: 'frontend' },
-  { name: 'Next.js', category: 'frontend' },
-  { name: 'TypeScript', category: 'frontend' },
-  { name: 'Tailwind CSS', category: 'frontend' },
-  { name: 'TanStack Query', category: 'frontend' },
-  { name: 'i18n', category: 'frontend' },
-  { name: 'AI-Assisted Development', category: 'frontend' },
-  // AI / LLM
-  { name: 'Agentic Workflows', category: 'ai' },
-  { name: 'LangGraph', category: 'ai' },
-  { name: 'LangChain', category: 'ai' },
-  { name: 'RAG', category: 'ai' },
-  { name: 'AWS Bedrock', category: 'ai' },
-  { name: 'OpenAI API', category: 'ai' },
-  { name: 'Google Gemini', category: 'ai' },
-  { name: 'Groq', category: 'ai' },
-  { name: 'Voyage AI', category: 'ai' },
-  { name: 'Prompt Engineering', category: 'ai' },
-  { name: 'LLM Classification', category: 'ai' },
-  { name: 'Supervised Learning', category: 'ai' },
-  { name: 'TensorFlow', category: 'ai' },
-  { name: 'FAISS', category: 'ai' },
-  { name: 'BM25', category: 'ai' },
-  { name: 'ChromaDB', category: 'ai' },
-  // Databases & tools
-  { name: 'Git & GitHub', category: 'tools' },
-  { name: 'PostgreSQL', category: 'tools' },
-  { name: 'MySQL', category: 'tools' },
-  { name: 'MongoDB', category: 'tools' },
-  { name: 'Redis', category: 'tools' },
-  { name: 'Supabase', category: 'tools' },
-  { name: 'Firebase', category: 'tools' },
-  { name: 'Pytest', category: 'tools' },
-  // Mobile (earlier work)
-  { name: 'Flutter', category: 'mobile' },
-  { name: 'Dart', category: 'mobile' },
-  { name: 'BLoC', category: 'mobile' },
-  { name: 'Provider', category: 'mobile' },
-];
+export interface Project {
+  /** The tab it belongs to, which is also its link: /#education. */
+  field: FieldId;
+  fieldName: string;
+  name: string;
+  /** The problem and the answer, in one sentence. */
+  line: string;
+  about: string;
+  status: string;
+  /** Only for the ones anyone can open today. */
+  url?: string;
+  /** What a visitor should know before opening it. */
+  urlNote?: string;
+  image: { src: string; alt: string };
+  /** For the closed part at the end of the story. */
+  inside: string[];
+  tools: string;
+}
 
-export const experiences: Experience[] = [
-  {
-    company: 'Shadhin Lab LLC',
-    role: 'Junior Solution Developer',
-    period: 'May 2025 – Present',
-    location: 'Dhaka, Bangladesh',
-    type: 'fulltime',
-    projects: [
-      {
-        name: 'Shadhin AI',
-        description:
-          'Built an AI agent backend that autonomously decides which action to take (web search, document lookup, or human escalation) based on user queries. Designed a multi-step reasoning workflow with loop safeguards and developed a real-time streaming chat API supporting AWS Bedrock and OpenAI.',
-        tags: ['LangGraph', 'Python', 'AWS Bedrock', 'OpenAI', 'Streaming API', 'Agentic AI'],
-      },
-      {
-        name: 'NRB Family Support App',
-        description:
-          'Built a dynamic service booking system in Flutter with API-driven forms supporting multiple field types, field dependencies, and validation rules. Integrated SSLCommerz payment gateway and implemented push notifications with multi-language support.',
-        tags: ['Flutter', 'Provider', 'MVP', 'SSLCommerz', 'REST APIs', 'Push Notifications'],
-      },
-      {
-        name: 'Alimaan Institute App',
-        description:
-          'Built a Flutter app for an online Islamic educational institute, enabling course browsing, enrollment, and access to digital learning resources. Implemented multi-language support with a clean, responsive UI.',
-        tags: ['Flutter', 'REST APIs', 'Multi-language', 'Provider', 'E-learning'],
-      },
+export interface Shot {
+  title: string;
+  text: string;
+  src: string;
+  alt: string;
+}
+
+/** The ones people can use today come first. */
+export const projects: Record<FieldId, Project> = {
+  education: {
+    field: 'education',
+    fieldName: 'Education',
+    name: 'ChatIUB',
+    line: 'Students spent too long hunting for simple answers, so I built one place to ask.',
+    about: 'I built it on my own for students at Independent University, Bangladesh. It’s in beta.',
+    status: 'In beta',
+    url: 'https://chatiub.vercel.app',
+    urlNote: 'The chat needs an IUB email. Anyone can read the ratings.',
+    image: {
+      src: '/images/projects/chatiub.webp',
+      alt: 'The ChatIUB home page: ask about fees, find the best faculty and get study tips',
+    },
+    inside: [
+      'Every question is searched twice, by meaning (FAISS) and by exact words (BM25), and the two rankings are merged.',
+      'Gemini writes the answer from the pages that were found. If it reaches its limit, the same request goes to Groq.',
+      'The finished answer is sent to the screen in small pieces, with its sources.',
+      'The same account or browser can’t rate a teacher twice for the same course.',
     ],
+    tools: 'Next.js, Python, Flask, PostgreSQL, FAISS, Redis, Celery and Gemini',
   },
-  {
-    company: 'Shadhin Lab LLC',
-    role: 'Mobile Application Developer Intern',
-    period: 'Feb 2025 – May 2025',
-    location: 'Dhaka, Bangladesh',
-    type: 'intern',
-    projects: [
-      {
-        name: 'ProTask – Internal Productivity App',
-        description:
-          'Built core UI components and business logic for an internal task and productivity tracking app. Integrated REST APIs for task management, user assignments, and progress tracking. Collaborated with senior developers to optimize performance and maintain clean code standards.',
-        tags: ['Flutter', 'BLoC', 'REST APIs', 'Agile/Scrum'],
-      },
+  creators: {
+    field: 'creators',
+    fieldName: 'Creators',
+    name: 'Mapimate',
+    line: 'Animated maps without the hard software, made right in your browser.',
+    about: 'It’s for anyone who makes videos. It’s free, with no sign-up and no watermark.',
+    status: 'Free to use',
+    url: 'https://mapimate.vercel.app',
+    image: {
+      src: '/images/projects/mapimate.webp',
+      alt: 'A map in Mapimate, with a plane flying from Paris to Berlin above a timeline',
+    },
+    inside: [
+      'One function draws every frame for both the preview and the export, so the two always match.',
+      'Frames are drawn at exact moments, not in real time, so a slow computer still exports a smooth video.',
+      'The browser has to encode one real frame before an export starts, so it fails early and not at 99%.',
+      'More than 240 automated tests check the maps, routes and timing.',
     ],
+    tools: 'Next.js, React, TypeScript, WebGL and WebCodecs',
   },
-];
-
-export const projects: Project[] = [
-  {
-    title: 'ChatIUB',
-    description:
-      'AI-powered campus knowledge assistant exclusively for IUB students. Features hybrid RAG retrieval (dense + BM25 sparse + RRF fusion), LLM-based query rewriting, JWT auth with email verification, real-time streaming via WebSockets, and automated data ingestion via Celery. Built full stack — Next.js frontend + Python/Flask backend with Voyage AI embeddings, Gemini (Groq fallback) as LLM, and Supabase PostgreSQL.',
-    image: '/images/projects/chatIUB.png',
-    tags: ['Python', 'Flask', 'Gemini', 'Groq', 'Voyage AI', 'BM25', 'RAG', 'Next.js', 'Supabase', 'Celery', 'Redis'],
-    liveUrl: 'https://chatiub.vercel.app/',
-    githubUrl: 'https://github.com/Rayhan-Pervej',
-    featured: true,
-  },
-  {
-    title: 'GymFlow – Gym Management SaaS',
-    description:
-      'Multi-branch gym management platform built for gyms in Bangladesh. Members and renewals, payments with dues and receipts, SMS reminders, check-in, personal training, a built-in shop, and reports across branches. Role-based access for owner, manager, staff and trainer, in Bangla and English with dark and light themes. React and TypeScript on a Django REST API.',
-    image: '/images/projects/gymflow.png',
-    tags: ['React', 'TypeScript', 'Django', 'Multi-tenant SaaS', 'Tailwind CSS', 'PostgreSQL', 'i18n', 'Role-based Access'],
-    featured: false,
-  },
-  {
-    title: 'DrawLearn – AI Whiteboard Tutor',
-    description:
-      'Teaches a problem again on an animated whiteboard. Give it a photo or a typed question, and Claude on Amazon Bedrock plans the lesson, then writes, sketches and narrates each step while SymPy checks the math. Shows token usage and estimated cost after every request.',
-    image: null,
-    tags: ['Python', 'AWS Bedrock', 'Flask', 'Streamlit', 'SymPy', 'Education'],
-    githubUrl: 'https://github.com/Rayhan-Pervej/DrawLearn',
-    featured: false,
-  },
-  {
-    title: 'Doc Translator – Japanese to English',
-    description:
-      'Translates a whole folder of Japanese documents into English and keeps the folder structure and file formats. Handles PDF, Excel, Word, CSV, TXT and Markdown, estimates the cost before any API call, and validates and retries every batch.',
-    image: null,
-    tags: ['Python', 'AWS Bedrock', 'Claude', 'Document AI', 'Structured Output'],
-    featured: false,
-  },
-  {
-    title: 'n8n AI Workflows – WhatsApp Automation',
-    description:
-      'Two self-hosted n8n automations that put an LLM between business tools and WhatsApp. One turns Fathom meeting transcripts into formatted PDF minutes and sends them to a chat. The other creates tasks from group messages, maps mentions to users, and messages each assignee with the deadline and a link.',
-    image: null,
-    tags: ['n8n', 'AWS Bedrock', 'WhatsApp', 'Evolution API', 'Automation', 'LLM'],
-    githubUrl: 'https://github.com/Rayhan-Pervej/n8n-ai-workflows',
-    featured: false,
-  },
-  {
-    title: 'Vasha Sikho – IELTS Vocabulary App',
-    description:
-      'Vocabulary learning platform for IELTS Academic exam prep. Features spaced repetition, quiz-based lessons with 10 random IELTS words per session, Bangla meanings, a 391-word library, progress tracking with streaks and XP, bookmarks, and a statistics dashboard — built with Next.js.',
-    image: '/images/projects/vashasikho.png',
-    tags: ['Next.js', 'TypeScript', 'Spaced Repetition', 'IELTS', 'Education'],
-    liveUrl: 'https://vashasikho.vercel.app/',
-    featured: false,
-  },
-  {
-    title: 'AQI Prediction – LSTM / GRU / CNN',
-    description:
-      'Deep learning models predicting hourly Air Quality Index (AQI) for Dhaka using 7 years of historical data. Compares LSTM, GRU, and 1D-CNN architectures with 24-hour sliding windows and advanced training callbacks.',
-    image: '/images/projects/aqi-prediction.png',
-    tags: ['Python', 'TensorFlow', 'LSTM', 'GRU', 'CNN', 'Time-Series', 'ML'],
-    githubUrl: 'https://github.com/Rayhan-Pervej/AQI-Prediction-LSTM-GRU-CNN',
-    featured: false,
-  },
-];
-
-export const education: Education[] = [
-  {
-    institution: 'Independent University, Bangladesh (IUB)',
-    degree: 'BSc in Computer Science and Engineering',
-    period: 'Jan 2020 – Apr 2025',
-    location: 'Dhaka, Bangladesh',
-  },
-  {
-    institution: 'Govt. Rajendra College',
-    degree: 'Higher Secondary Certificate (HSC) – Science',
-    period: 'Jun 2017 – May 2019',
-    location: 'Faridpur, Bangladesh',
-  },
-];
-
-export const publications: Publication[] = [
-  {
-    title: 'A Critical Review on the Application and Innovation in Smart Fisheries',
-    journal: 'Engineering Reports (Wiley)',
-    year: 2026,
-    url: 'https://doi.org/10.1002/eng2.70608',
-    bullets: [
-      'Co-authored a peer-reviewed review paper on AI, Machine Learning, and IoT applications in smart fisheries.',
-      'Analyzed recent literature covering disease detection, feeding optimization, species identification, and environmental monitoring.',
-      'Identified key research challenges and future directions for sustainable and intelligent aquaculture systems.',
+  productivity: {
+    field: 'productivity',
+    fieldName: 'Productivity',
+    name: 'Wholeday',
+    line: 'A to-do list can’t tell you what to do right now. This planner can.',
+    about: 'It’s a Windows app for planning a whole day. I built it for my own daily use.',
+    status: 'Built for my own use',
+    image: {
+      src: '/images/projects/wholeday-today-window.webp',
+      alt: 'The Today tab in Wholeday: the whole day on a timeline, with what to do now and what comes next',
+    },
+    inside: [
+      'A small Rust process works out reminders from the database, so they arrive even with the window closed.',
+      'That process uses about 5 MB in the background.',
+      'The plan is stored on the computer, with a backup every day.',
+      '12 Rust tests and 44 TypeScript tests check the planning rules.',
     ],
+    tools: 'Tauri, Rust, React, TypeScript and SQLite',
+  },
+  hr: {
+    field: 'hr',
+    fieldName: 'HR',
+    name: 'Creative HR',
+    line: 'HR software made for Bangladesh, for companies that have outgrown spreadsheets.',
+    about: 'It’s for companies of 20 to 500 people. It’s in development, so no company uses it yet.',
+    status: 'In development',
+    image: {
+      src: '/images/projects/creative-hr.webp',
+      alt: 'The Creative HR dashboard: what needs attention, who came in today, leave left and the latest payslip',
+    },
+    inside: [
+      'The assistant can only create drafts, and they pass the same checks as every other request.',
+      'A decision, the leave balance and the audit record are saved together or not at all.',
+      'Every read is limited to one company first, then to what the person’s role allows.',
+      'More than 400 backend tests and 400 frontend tests check the rules.',
+    ],
+    tools: 'Next.js, TypeScript, Django, PostgreSQL, Celery, LangGraph and AWS Bedrock',
+  },
+  gyms: {
+    field: 'gyms',
+    fieldName: 'Gyms',
+    name: 'GymFlow',
+    line: 'Who paid? Who still owes? A notebook can’t say, so I built a system that can.',
+    about: 'It’s for gyms in Bangladesh, with one branch or several. Version 1 is built. No gym uses it yet.',
+    status: 'Version 1 is built',
+    image: {
+      src: '/images/projects/gymflow-home-screen.webp',
+      alt: 'The GymFlow dashboard: income, total dues, who needs to renew and who owes the most',
+    },
+    inside: [
+      'Each payment carries a request ID, so sending it twice still records it once.',
+      'A query with no gym set raises an error, so one gym can’t see another’s records.',
+      'One table decides what each role can do, and a test calls the API as every role.',
+      'More than 750 backend tests check payments, roles and branches.',
+    ],
+    tools: 'React, TypeScript, Django, PostgreSQL and Celery',
+  },
+  freelancers: {
+    field: 'freelancers',
+    fieldName: 'Freelancers',
+    name: 'FettleDesk',
+    line: 'A desk for freelancers that stops jobs and payments getting lost in client chats.',
+    about: 'It’s for freelancers whose clients send work on WhatsApp. It’s in development.',
+    status: 'In development',
+    image: {
+      src: '/images/projects/fettledesk.webp',
+      alt: 'The FettleDesk home screen: one late job to do now, money to collect and the next free day',
+    },
+    inside: [
+      'It understands dates in English, Bangla and Banglish.',
+      'Every record carries the time it last changed, so an old tab can’t overwrite newer work.',
+      'Job numbers are given out one at a time for each client, so none is used twice.',
+      '149 backend tests check jobs, payments and accounts.',
+    ],
+    tools: 'React, TypeScript, Django, PostgreSQL and Redis',
+  },
+};
+
+/** Real videos exported from Mapimate. */
+export const mapClips = [
+  {
+    name: 'Voyage',
+    file: 'mapimate-voyage',
+    alt: 'A container ship follows real sea routes across a globe',
+    text: 'A container ship sails from Shanghai to Rotterdam along real sea routes. The camera follows it past Singapore and through the Suez Canal, while the distance counts up to 19,782 km.',
+  },
+  {
+    name: 'Flight',
+    file: 'mapimate-flight',
+    alt: 'A plane flies from Paris to Berlin as each country lights up',
+    text: 'The map zooms in from space, then France and Germany light up one after the other. A plane takes off from Paris and draws its path to Berlin, while the distance counts up to 877 km.',
+  },
+  {
+    name: 'Battle',
+    file: 'mapimate-battle',
+    alt: 'The D-Day landings move across the English Channel',
+    text: 'Five landing forces leave the south coast of England on 6 June 1944. Each arrow takes its country’s colour and crosses the Channel, until all five beaches in Normandy are marked.',
   },
 ];
 
-export const awards: Award[] = [
+/** Complete screens from the apps, with sample data. */
+export const wholedayShots: Shot[] = [
   {
-    title: 'Champion',
-    event: 'Formula E RC Racing Competition – Techfest IUB',
-    year: 2024,
-    description:
-      'Awarded for building a Formula 1-inspired RC car demonstrating speed, control, and engineering innovation.',
-    rank: 'champion',
+    title: 'Morning',
+    text: 'See what’s already planned, then pick what matters most.',
+    src: '/images/projects/wholeday-morning-window.webp',
+    alt: 'Wholeday’s morning message, with everything already planned for the day',
   },
   {
-    title: 'First Runner-Up',
-    event: 'QuickBlood – Techfest IUB',
-    year: 2023,
-    description:
-      'Recognized for developing QuickBlood, a platform connecting users with nearby blood donors and real-time blood bank data.',
-    rank: 'runner-up',
+    title: 'Daytime',
+    text: 'Know what to do now, and what comes next.',
+    src: '/images/projects/wholeday-daytime-window.webp',
+    alt: 'Wholeday in the afternoon, with a design review marked as now and a report next',
   },
   {
-    title: 'First Runner-Up',
-    event: 'Student Performance Monitoring System – Techfest IUB',
-    year: 2023,
-    description:
-      'Acknowledged for redesigning the frontend and integrating visual analytics to enhance usability and functionality.',
-    rank: 'runner-up',
+    title: 'Evening',
+    text: 'Look back at what you finished.',
+    src: '/images/projects/wholeday-evening-window.webp',
+    alt: 'A message that says nice work today, with three of three things done',
   },
 ];
+
+export const gymflowShots: Shot[] = [
+  {
+    title: 'Who needs to renew',
+    text: 'Every member, with days left and what they owe.',
+    src: '/images/projects/gymflow-members-screen.webp',
+    alt: 'The member list, with two memberships about to expire and four people who owe money',
+  },
+  {
+    title: 'How each branch is doing',
+    text: 'Members, income and unpaid dues, side by side.',
+    src: '/images/projects/gymflow-branches-screen.webp',
+    alt: 'Two branches compared, with their members, income this month and total dues',
+  },
+  {
+    title: 'All of it in Bangla',
+    text: 'Staff can work in Bangla or English.',
+    src: '/images/projects/gymflow-bangla-screen.webp',
+    alt: 'The GymFlow dashboard written in Bangla',
+  },
+];
+
+/** What a student wants to know, and the part of ChatIUB that answers it. */
+export const questions = [
+  { ask: 'How much will my fees be?', place: 'Chat', gives: 'An answer that shows its source' },
+  { ask: 'Who teaches this course well?', place: 'Teacher ratings', gives: 'What other students thought' },
+  { ask: 'How should I study for this?', place: 'Course tips', gives: 'Advice from other students' },
+];
+
+/** Added up from the public ratings on chatiub.vercel.app on 26 December 2026. */
+export const ratings = { total: 394, teachersRated: 165, teachersListed: 317, asOf: 'December 2026' };
+
+export const creativeHrShots: Shot[] = [
+  {
+    title: 'Who came in today',
+    text: 'See who’s in, who’s on leave and who hasn’t arrived.',
+    src: '/images/projects/creative-hr-attendance.webp',
+    alt: 'The attendance page in Creative HR, listing each employee with their status and check-in time',
+  },
+  {
+    title: 'The month’s pay',
+    text: 'Pay, deductions and totals for everyone, in one run.',
+    src: '/images/projects/creative-hr-payroll.webp',
+    alt: 'The December payroll page in Creative HR, with total earnings, deductions and net pay for 46 employees',
+  },
+  {
+    title: 'Who to hire next',
+    text: 'Every candidate, from applying to getting hired.',
+    src: '/images/projects/creative-hr-hiring.webp',
+    alt: 'The hiring page in Creative HR, listing candidates for one job with the stage each has reached',
+  },
+];
+
+export const fettledeskShots: Shot[] = [
+  {
+    title: 'A message arrives',
+    text: 'Paste it in, and the due date is found for you.',
+    src: '/images/projects/fettledesk-inbox.webp',
+    alt: 'The Inbox page in FettleDesk, with a client’s message and the due date found in it',
+  },
+  {
+    title: 'The work gets done',
+    text: 'Every job in one list, with late ones first.',
+    src: '/images/projects/fettledesk-work.webp',
+    alt: 'The Work page in FettleDesk, listing jobs as late, due today or due in the next seven days',
+  },
+  {
+    title: 'The money comes in',
+    text: 'What you earned, what was paid and who still owes you.',
+    src: '/images/projects/fettledesk-money.webp',
+    alt: 'The Money page in FettleDesk, with earned, received and owed amounts for each client',
+  },
+];
+
+/** Newest role first, and the project in hand first. */
+export const experience = {
+  company: 'Shadhin Lab',
+  about: 'A software company in Dhaka. I joined as an intern and stayed.',
+  roles: [
+    { title: 'Software Engineer L-1', when: 'May 2025 to now' },
+    { title: 'Mobile app developer, intern', when: 'February to May 2025' },
+  ],
+  work: [
+    {
+      name: 'PWSP',
+      what: 'Water billing for 500 to 1,000 buildings in Purbachal.',
+      did: 'The water has to keep flowing, and so does everything behind it. I look after a system that is already running, work across its features and make the path from meter reading to bill to payment smoother for customers and staff.',
+    },
+    {
+      name: 'AI Document, Record & Alert Management',
+      what: 'One place for a company’s employee and client documents.',
+      did: 'I built what runs behind the screens. Companies upload, organise, search and share their files, collect documents from people and decide who can open what. Email and Telegram warn them before a document expires. With AI search, staff ask a question in English or Bangla, like “Whose passport expires next month?”, and get the list.',
+    },
+    {
+      name: 'Focusly',
+      what: 'A browser extension that blocks distracting websites.',
+      did: 'I built most of the system behind it, including sign-in and payments. On Premium and the free trial, it keeps blocked sites and focus sessions the same across browsers. It’s released on the Chrome Web Store.',
+    },
+    {
+      name: 'NRB Family Support',
+      what: 'A mobile app for Bangladeshis abroad and their families.',
+      did: 'I built most of the app. People fill in a form that changes with the service they choose, pay online and follow each request, in Bangla or English. It’s released on Google Play.',
+    },
+  ],
+};
+
+export const skills = [
+  {
+    name: 'Websites',
+    use: 'The screens people see and use, as in ChatIUB and Mapimate.',
+    tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'WebGL', 'WebCodecs'],
+  },
+  {
+    name: 'Behind the screens',
+    use: 'Sign-in, payments and reminders, as in Focusly and GymFlow.',
+    tools: ['Python', 'Django', 'Flask', 'Celery', 'REST APIs', 'WebSockets'],
+  },
+  {
+    name: 'Phone and desktop apps',
+    use: 'NRB Family Support runs on phones, and Wholeday runs on Windows.',
+    tools: ['Flutter and Dart for phones', 'Tauri and Rust for Windows'],
+  },
+  {
+    name: 'Data',
+    use: 'Keeping records correct and quick to find, as in PWSP and ChatIUB.',
+    tools: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'FAISS for search'],
+  },
+  {
+    name: 'AI features',
+    use: 'Answers for students in ChatIUB, and help with leave, pay and hiring in Creative HR.',
+    tools: ['LangGraph', 'LangChain', 'Gemini', 'AWS Bedrock'],
+  },
+  {
+    name: 'Testing and release',
+    use: 'Checking that it works, then releasing it, as in Mapimate and Focusly.',
+    tools: ['Pytest', 'Vitest', 'Playwright', 'Docker', 'GitHub Actions', 'AWS'],
+  },
+];
+
+interface Fact {
+  title: string;
+  text: string;
+  link?: { label: string; url: string };
+}
+
+export const about: { story: string[]; facts: { name: string; items: Fact[] }[] } = {
+  story: [
+    'I like to own a product from start to finish: the screens people use and the system behind them.',
+    'When I run into a problem, I hunt for a solution. If there isn’t a good one, I build it, because someone else probably needs it too.',
+  ],
+  facts: [
+    {
+      name: 'Education',
+      items: [
+        {
+          title: 'BSc in Computer Science and Engineering',
+          text: 'Independent University, Bangladesh (IUB), 2020\u00a0to\u00a02025',
+        },
+        {
+          title: 'Higher Secondary Certificate (HSC), Science',
+          text: 'Govt. Rajendra College, Faridpur, 2017\u00a0to\u00a02019',
+        },
+      ],
+    },
+    {
+      name: 'Published research',
+      items: [
+        {
+          title: 'A Critical Review on the Application and Innovation in Smart Fisheries',
+          text: 'How AI and connected sensors can help fish farms. Written with six co-authors and published in Engineering Reports (Wiley) in 2026.',
+          link: { label: 'Read the paper', url: 'https://doi.org/10.1002/eng2.70608' },
+        },
+      ],
+    },
+    {
+      name: 'Awards at Techfest IUB',
+      items: [
+        { title: 'Champion, 2024', text: 'Built a remote-control car that won the campus Formula E race.' },
+        { title: 'First runner-up, 2023', text: 'QuickBlood, which helps people find blood donors nearby.' },
+        {
+          title: 'First runner-up, also 2023',
+          text: 'A student performance system, where I redesigned the screens and added charts.',
+        },
+      ],
+    },
+  ],
+};
